@@ -1,130 +1,107 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1529">
-<title>IDK Plus | مكتبة التطبيقات</title>
-<style>
-:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#0b1529;color:#edf5ff}
-*{box-sizing:border-box}
-body{margin:0}
-header,main{width:min(100% - 2rem,72rem);margin-inline:auto}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.4rem}
-.brand{color:inherit;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:.6rem}
-.brand img{border-radius:50%;width:2.25rem;height:2.25rem}
-nav{display:flex;gap:.8rem;flex-wrap:wrap}
-a{color:#8ddcff}
-h1{font-size:clamp(1.8rem,5vw,3rem);margin:.5rem 0}
-.controls{display:flex;flex-wrap:wrap;gap:.65rem}
-label{display:grid;gap:.25rem}
-label:first-child{flex:2 1 16rem}
-label.short{flex:1 1 8rem}
-input,select,button{font:inherit;padding:.55rem .75rem;border:1px solid #375070;border-radius:.6rem;color:inherit;background:#122541}
-button,.download{cursor:pointer;background:#8ddcff;color:#07162d;border:0;font-weight:700}
-a:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #aef1ff;outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.8rem}
-.card{background:#111f37;border:1px solid #294163;border-radius:.8rem;padding:.85rem;display:grid;gap:.65rem}
-.app{display:flex;align-items:center;gap:.65rem;min-width:0}
-.ico{height:2.7rem;width:2.7rem;border-radius:.55rem;background:#478ed3 center/cover;color:#08182c;display:grid;place-items:center;font-weight:800;flex:none}
-.ico img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
-.info{min-width:0}.info strong,.info small{display:block;overflow-wrap:anywhere}
-small,#status{color:#b4c8e4}
-.download{padding:.25rem .65rem;border-radius:.45rem;text-decoration:none;justify-self:start}
-footer{padding:1.5rem 0 3rem;text-align:center}
-button:disabled{opacity:.65;cursor:wait}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b1f">
+  <meta name="description" content="IDK Plus، مكتبة تطبيقات iOS وملف DNS وروابط المطوّر.">
+  <title>IDK Plus — متجر تطبيقات iOS</title>
+  <link rel="icon" href="./idk-brand.jpg">
+  <link rel="stylesheet" href="./idk-theme.css">
+  <script src="./idk-store.js" defer></script>
 </head>
 <body>
-<header>
-<a class="brand" href="#store"><img src="./dev.jpg" alt=""> IDK Plus</a>
-<nav aria-label="روابط الموقع">
-<a href="./dns.html">صفحة DNS</a>
-<a href="https://t.me/xar_ipa">قناة المطوّر</a>
-<a href="https://idk-plus-catalog.iziki-8029.chatgpt.site/admin">إدارة السورسات</a>
-</nav>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="icon-channel" viewBox="0 0 24 24"><path d="m21 3-5 18-6-6-7-3 18-9ZM10 15l5-6"/></symbol>
+  <symbol id="icon-store" viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6"/></symbol>
+  <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h3"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+</svg>
+<header class="idk-header">
+  <div class="container-fluid idk-header-inner">
+    <a class="idk-brand" href="#top"><img src="./idk-brand.jpg" alt="" width="36" height="36"><span><span class="idk-wordmark">IDK Plus <b class="idk-plus">PLUS</b></span><span class="idk-tagline">توقيعات · شهادات · متجر تطبيقات</span></span></a>
+    <nav class="idk-desktop-nav" aria-label="أقسام الموقع">
+      <a href="#sections">الأقسام</a><a href="#signers">التوقيعات</a><a href="#certs">الشهادات</a><a href="#store">المتجر</a><a href="#tools">التثبيت</a><a href="#guides">الأدلة</a><a href="#developer">المطوّر</a>
+    </nav>
+    <div class="idk-header-actions">
+      <a href="https://t.me/xar_ipa" class="btn-ghost" aria-label="قناة المطوّر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-channel"/></svg><span class="idk-action-label">القناة</span></a>
+      <a href="#store" class="btn-primary" aria-label="المتجر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg><span class="idk-action-label">المتجر</span></a>
+    </div>
+  </div>
+  <nav class="idk-mobile-nav idk-scroll" aria-label="أقسام الموقع على الجوال">
+    <a class="tab" href="#sections">الأقسام</a><a class="tab" href="#signers">التوقيعات</a><a class="tab" href="#certs">الشهادات</a><a class="tab" href="#store">المتجر</a><a class="tab" href="#tools">التثبيت</a><a class="tab" href="#guides">الأدلة</a><a class="tab" href="#developer">المطوّر</a>
+  </nav>
 </header>
-<main id="store">
-<h1>مكتبة التطبيقات</h1>
-<form class="controls" id="filters" role="search">
-<label>بحث <input id="query" type="search" maxlength="100" placeholder="اسم التطبيق أو المعرّف أو المصدر"></label>
-<label class="short">القسم<select id="category">
-<option value="all">كل الأقسام</option><option value="games">ألعاب</option><option value="social">تواصل اجتماعي</option>
-<option value="music">موسيقى</option><option value="photo">صور وفيديو</option><option value="entertainment">ترفيه</option>
-<option value="tools">أدوات</option><option value="productivity">إنتاجية</option><option value="other">تطبيقات أخرى</option>
-</select></label>
-<label class="short">الترتيب<select id="sort"><option value="default">الافتراضي</option><option value="az">أ - ي</option><option value="za">ي - أ</option></select></label>
-</form>
-<p id="status" role="status" aria-live="polite"></p>
-<section class="grid" id="results" aria-label="التطبيقات"></section>
-<footer><button id="more" type="button" hidden>عرض المزيد</button></footer>
+<main>
+  <section class="idk-hero" id="top">
+    <div class="container-fluid idk-hero-inner">
+      <div class="idk-hero-row">
+        <div>
+          <h1 class="fs-hero">كل شي يخص <span class="brand-text">iOS</span> بمكان واحد</h1>
+          <p>ملف DNS للآيفون والآيباد ومكتبة فيها <strong id="hero-count" class="text-white">29,034</strong> تطبيق IPA مرتّبة على أقسام.</p>
+          <div class="idk-actions"><a href="#store" class="btn-primary">استعرض المتجر</a><a href="#signers" class="btn-ghost">روابط التوقيعات</a><a href="https://t.me/x_arw" class="btn-ghost">شهادات مدفوعة</a></div>
+        </div>
+        <img class="idk-hero-art" src="./idk-brand.jpg" alt="IDK Plus" width="208" height="208">
+      </div>
+      <div class="idk-stats"><a class="glass-card" href="#store"><strong class="brand-text" id="stat-count">29,034</strong><span>تطبيق IPA</span></a><a class="glass-card" href="./dns.html"><strong class="brand-text">DNS</strong><span>ملف الإعداد</span></a></div>
+    </div>
+  </section>
+  <section class="section-wrap" id="sections"><div class="container-fluid">
+    <header class="idk-section-head"><div><span class="idk-kicker">Sections</span><h2 class="fs-heading">أقسام الموقع</h2></div></header>
+    <div class="grid-auto">
+      <a class="glass-card idk-section-card" href="#signers"><span class="idk-symbol" aria-hidden="true">✎</span><span><strong>التوقيعات</strong><small>روابط المطوّر</small></span></a>
+      <a class="glass-card idk-section-card" href="#certs"><span class="idk-symbol" aria-hidden="true">▣</span><span><strong>الشهادات</strong><small>التواصل مع المطوّر</small></span></a>
+      <a class="glass-card idk-section-card" href="#store"><span class="idk-symbol" aria-hidden="true">📦</span><span><strong>المتجر</strong><small>مكتبة IPA والبحث</small></span></a>
+      <a class="glass-card idk-section-card" href="./dns.html"><span class="idk-symbol" aria-hidden="true">🛡️</span><span><strong>DNS</strong><small>ملف الإعداد للآيفون والآيباد</small></span></a>
+    </div>
+  </div></section>
+  <section class="section-wrap" id="store"><div class="container-fluid">
+    <header class="idk-section-head"><div>
+      <span class="idk-kicker"><svg class="idk-icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-store"/></svg>IPA Store</span>
+      <h2 class="fs-heading">متجر التطبيقات</h2><p class="idk-desc">ابحث بالاسم أو المعرّف أو المصدر، أو اختار قسم.</p>
+    </div><div class="idk-actions">
+      <button type="button" class="btn-ghost" data-pick-category="games">الألعاب</button>
+      <button type="button" class="btn-ghost" data-pick-category="all">كل المكتبة</button>
+      <a class="btn-ghost" href="https://idk-plus-catalog.iziki-8029.chatgpt.site/admin">إدارة السورسات</a>
+    </div></header>
+    <div class="idk-featured" id="featured" hidden><h3 class="idk-kicker">الأكثر طلباً</h3><div class="idk-scroll" id="featured-grid"></div></div>
+    <form class="glass-card idk-search" id="search-form" role="search">
+      <svg class="idk-icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-search"/></svg>
+      <input id="app-search" aria-label="ابحث باسم التطبيق أو المعرّف أو المصدر" type="search" maxlength="100" dir="auto" placeholder="ابحث باسم التطبيق أو المعرّف أو المصدر…">
+      <button id="clear-search" type="button" aria-label="مسح البحث" hidden>×</button><span id="result-count" class="pill" aria-live="polite" hidden></span>
+    </form>
+    <div class="idk-scroll" id="categories" aria-label="أقسام التطبيقات"></div>
+    <div class="idk-sort" id="sort" aria-label="ترتيب النتائج"><span>ترتيب</span><button class="tab" type="button" data-sort="default" data-active="true">الافتراضي</button><button class="tab" type="button" data-sort="az">أ - ي</button><button class="tab" type="button" data-sort="za">ي - أ</button></div>
+    <p id="store-message" class="idk-store-message idk-desc" role="status" hidden></p>
+    <div class="grid-store" id="app-grid" aria-label="نتائج التطبيقات"></div>
+    <div class="idk-more"><button id="load-more" class="btn-ghost" type="button" hidden>عرض المزيد</button></div>
+  </div></section>
+  <section class="section-wrap" id="collections"><div class="container-fluid">
+    <header class="idk-section-head"><div><span class="idk-kicker">Collections</span><h2 class="fs-heading">مجموعات مختارة</h2><p class="idk-desc">اختار مجموعة وتفتح لك المتجر على نفس القسم.</p></div></header>
+    <div class="grid-auto" id="collection-grid"></div>
+  </div></section>
+  <section class="section-wrap" id="tools"><div class="container-fluid">
+    <header class="idk-section-head"><div><span class="idk-kicker">Install</span><h2 class="fs-heading">التثبيت والأدلة</h2></div></header>
+    <div class="grid-auto" id="guides">
+      <a class="glass-card idk-section-card" href="./dns.html"><span class="idk-symbol" aria-hidden="true">🛡️</span><span><strong>IDK Plus DNS</strong><small>خطوات تحميل ملف التعريف</small></span></a>
+      <a class="glass-card idk-section-card" href="#store"><span class="idk-symbol" aria-hidden="true">📦</span><span><strong>تنزيل التطبيقات</strong><small>ابحث بالتطبيق واضغط تحميل</small></span></a>
+    </div>
+  </div></section>
+  <section id="developer" class="section-wrap idk-footer"><div class="container-fluid">
+    <header class="idk-section-head"><div><span class="idk-kicker">Developer</span><h2 class="fs-heading">تطوير IDK</h2></div></header>
+    <div class="grid-auto">
+      <a id="signers" class="glass-card idk-section-card" href="https://t.me/xar_ipa"><span class="idk-symbol" aria-hidden="true">✎</span><span><strong>قناة المطوّر وروابط التوقيعات</strong><small dir="ltr">@xar_ipa</small></span></a>
+      <a id="certs" class="glass-card idk-section-card" href="https://t.me/x_arw"><span class="idk-symbol" aria-hidden="true">▣</span><span><strong>حساب المطوّر والشهادات</strong><small dir="ltr">@x_arw</small></span></a>
+      <a class="glass-card idk-section-card" href="https://www.tiktok.com/@.7shx"><span class="idk-symbol" aria-hidden="true">♫</span><span><strong>تيك توك المطوّر</strong><small dir="ltr">@.7shx</small></span></a>
+    </div>
+  </div></section>
 </main>
-<script>
-const api = 'https://idk-plus-catalog.iziki-8029.chatgpt.site/api/catalog';
-const byId = id => document.getElementById(id);
-const filterForm = byId('filters'), query = byId('query'), category = byId('category'), sort = byId('sort');
-const results = byId('results'), status = byId('status'), more = byId('more');
-const localIcons = new Map([
-  ['anibaka','anibaka-original.png'],['animeflow','animeflow-original.png'],
-  ['armsx2','armsx2-original.png'],['armsx2 ios','armsx2-original.png']
-]);
-let page = 0, timer, active, reset = true;
-function card(app) {
-  const tile = document.createElement('article'), details = document.createElement('div');
-  const icon = document.createElement('div'), img = document.createElement('img');
-  const info = document.createElement('div'), title = document.createElement('strong'), version = document.createElement('small');
-  const link = document.createElement('a');
-  tile.className = 'card'; details.className = 'app'; icon.className = 'ico'; info.className = 'info';
-  const name = app.n.trim().toLowerCase();
-  const instagram = app.b === 'com.burbn.instagram' || app.b === 'com.fouadraheb.regram' ||
-    /^(?:instagram.*regram|(?:igrocket)?regram|ريكرام|ريگرام|ريغرام)/.test(name);
-  icon.textContent = app.n.charAt(0);
-  const asset = instagram ? 'instagram-original.jpg' : localIcons.get(name) || app.i;
-  if (asset) {
-    img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-    img.addEventListener('load', () => icon.replaceChildren(img), { once: true });
-    icon.replaceChildren(img);
-    img.addEventListener('error', () => { icon.textContent = app.n.charAt(0); }, { once: true });
-    img.src = asset;
-  }
-  title.textContent = app.n; version.dir = 'auto'; version.textContent = [app.b,app.v].filter(Boolean).join(' · ');
-  info.append(title,version); details.append(icon,info);
-  link.className = 'download'; link.textContent = 'تحميل'; link.href = app.u; link.rel = 'noopener noreferrer';
-  if (!app.direct) link.target = '_blank';
-  tile.append(details,link);
-  return tile;
-}
-async function load() {
-  active?.abort();
-  const controller = new AbortController(); active = controller;
-  const first = reset, next = first ? 1 : page + 1;
-  more.disabled = true;
-  if (first) { more.hidden = true; results.replaceChildren(); }
-  status.textContent = 'جاري تحميل التطبيقات…';
-  const url = new URL(api);
-  url.search = new URLSearchParams({library:'all',q:query.value.trim(),category:category.value,sort:sort.value,page:next,featured:'0'});
-  try {
-    const response = await fetch(url,{credentials:'omit',signal:controller.signal});
-    if (!response.ok) throw Error(response.status);
-    const data = await response.json();
-    if (controller.signal.aborted) return;
-    for (const app of data.apps) results.append(card(app));
-    page = next; reset = false;
-    const total = data.counts.reduce((sum,part) => sum+part.count,0);
-    status.textContent = total ? total.toLocaleString('en-US')+' تطبيق' : 'ما لقيت تطبيقات تطابق البحث.';
-    more.hidden = !data.hasMore; more.textContent = 'عرض المزيد';
-  } catch (error) {
-    if (controller.signal.aborted) return;
-    status.textContent = error.message === '429' ? 'طلبات كثيرة. انتظر شوي وحاول مرة ثانية.' : 'تعذّر تحميل المكتبة. جرّب مرة ثانية.';
-    more.hidden = false; more.textContent = 'إعادة المحاولة';
-  } finally {
-    if (!controller.signal.aborted) more.disabled = false;
-  }
-}
-function changed() { reset = true; clearTimeout(timer); active?.abort(); timer = setTimeout(load,240); }
-filterForm.addEventListener('submit', event => {event.preventDefault(); changed();});
-query.addEventListener('input',changed); category.addEventListener('change',changed); sort.addEventListener('change',changed); more.addEventListener('click',load);
-load();
-</script>
+<nav class="idk-bottom" aria-label="شريط التنقل السفلي">
+  <a class="btn-ghost" href="https://t.me/xar_ipa"><svg class="idk-icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-channel"/></svg>القناة</a>
+  <a class="btn-ghost" href="https://t.me/x_arw"><svg class="idk-icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-card"/></svg>شهادات</a>
+  <a class="btn-primary" href="#store"><svg class="idk-icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-store"/></svg>المتجر</a>
+</nav>
 </body>
 </html>
