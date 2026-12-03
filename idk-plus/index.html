@@ -25,41 +25,32 @@
 .flow-badge{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#112744ee;color:white;backdrop-filter:blur(12px);border:1px solid #ffffff40;padding:12px 24px;border-radius:18px;box-shadow:0 15px 30px #153b6e25}.flow-badge b{display:block;font-size:14px}.flow-badge span{display:block;font-size:11px;color:#b2cff5;text-align:center}
 @media(max-width:650px){.animated-apps{height:285px;min-height:285px;width:100%;margin-top:8px}.app-flow{gap:12px;padding:0 20px}.flow-group{gap:14px;padding-bottom:14px}.flow-icon{border-radius:18px}.flow-badge{bottom:12px;padding:9px 18px}.flow-badge b{font-size:12px}.motion-control{top:4px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.flow-track{animation:none}.motion-control{display:none}}
- .flow-group{gap:9px;padding-bottom:9px}.flow-icon{border-radius:20%}.app-flow{align-items:start}.flow-column .flow-track{animation-duration:42s}.flow-column:nth-child(even) .flow-track{animation-duration:48s}.flow-column:nth-child(3) .flow-track{animation-duration:45s}#app-search{scroll-margin-top:4rem}@media(max-width:700px){.app-flow{gap:7px;padding:0 4px}.flow-group{gap:7px;padding-bottom:7px}} .shelf{padding:16px 0 22px;border-top:1px solid #c9d9eb}.shelf h3{margin:0 0 12px}.shelf-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(105px,1fr);overflow-x:auto;gap:12px;scroll-snap-type:x proximity;padding:4px}.shelf-row button{scroll-snap-align:start;display:grid;justify-items:center;gap:8px;padding:12px 8px;background:white;color:#10203b;border:1px solid #d8e4ef;border-radius:18px}.shelf-row img{border-radius:15px}.shelf-row b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#signers{background:#e9f1fc}#signers h3{font-size:1.6rem;margin:24px 0 12px}#certs .glass-card{border-inline-start:4px solid #2d6bc1;border-bottom:2px dashed #b7c5db}#help details{padding:15px;background:white;border-bottom:1px solid #d8e4ef}#help summary{cursor:pointer;font-weight:700}#help details p{padding-top:10px}</style></head>
+ .flow-group{gap:9px;padding-bottom:9px}.flow-icon{border-radius:20%}.app-flow{align-items:start}.flow-column .flow-track{animation-duration:42s}.flow-column:nth-child(even) .flow-track{animation-duration:48s}.flow-column:nth-child(3) .flow-track{animation-duration:45s}#app-search{scroll-margin-top:4rem}@media(max-width:700px){.app-flow{gap:7px;padding:0 4px}.flow-group{gap:7px;padding-bottom:7px}} .shelf{padding:16px 0 22px;border-top:1px solid #c9d9eb}.shelf h3{margin:0 0 12px}.shelf-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(105px,1fr);overflow-x:auto;gap:12px;scroll-snap-type:x proximity;padding:4px}.shelf-row button{scroll-snap-align:start;display:grid;justify-items:center;gap:8px;padding:12px 8px;background:white;color:#10203b;border:1px solid #d8e4ef;border-radius:18px}.shelf-row img{border-radius:15px}.shelf-row b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#signers{background:#e9f1fc}#signers h3{font-size:1.6rem;margin:24px 0 12px}#certs .glass-card{border-inline-start:4px solid #2d6bc1;border-bottom:2px dashed #b7c5db}#help details{padding:15px;background:white;border-bottom:1px solid #d8e4ef}#help summary{cursor:pointer;font-weight:700}#help details p{padding-top:10px}
+body { isolation: isolate; }
+body > .animated-apps {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  width: 100%; height: 100%; min-height: 0; margin: 0; border-radius: 0;
+  opacity: .24; background: #e6f0fa;
+}
+body > .animated-apps .app-flow {
+  position: absolute; inset: -6% -4%; width: 108%; height: 112%;
+  padding: 0; mask-image: none; transform: skewY(-7deg) scale(1.09);
+}
+.animated-apps .flow-icon { min-height: 6vh; }
+body:has(.motion-control input:checked) .flow-track { animation-play-state: paused; }
+main > section.section-wrap, main > .idk-hero { background: transparent; }
+main > #signers, main > #certs { background: rgb(232 242 255 / 36%); }
+main > .idk-footer { background: rgb(17 36 64 / 91%); }
+.idk-hero-row { display: block; text-align: center; }
+.idk-hero-row p { margin-inline: auto; }
+.idk-hero-row .idk-actions { justify-content: center; }
+.idk-hero .motion-control { position: static; width: fit-content; margin: 16px auto 0; }
+@media(max-width: 640px) {
+  .animated-apps .flow-icon { min-height: 9vh; }
+}
+</style></head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
-  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
-  <symbol id="icon-channel" viewBox="0 0 24 24"><path d="m21 3-5 18-6-6-7-3 18-9ZM10 15l5-6"/></symbol>
-  <symbol id="icon-store" viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6"/></symbol>
-  <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h3"/></symbol>
-  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
-  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
-</svg>
-<header class="idk-header">
-  <div class="container-fluid idk-header-inner">
-    <a class="idk-brand" href="#top"><img src="./idk-brand.jpg" alt="" width="36" height="36"><span><span class="idk-wordmark">IDK Plus <b class="idk-plus">PLUS</b></span><span class="idk-tagline">توقيعات · شهادات · متجر تطبيقات</span></span></a>
-    <nav class="idk-desktop-nav" aria-label="أقسام الموقع">
-      <a href="#esign">ESign</a><a href="#ksign">KSign</a><a href="#sections">الأقسام</a><a href="#signers">التوقيعات</a><a href="#certs">الشهادات</a><a href="#store">المتجر</a><a href="#tools">التثبيت</a><a href="#guides">الأدلة</a><a href="#developer">المطوّر</a>
-    </nav>
-    <div class="idk-header-actions">
-      <a href="https://t.me/xar_ipa" class="btn-ghost" aria-label="قناة المطوّر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-channel"/></svg><span class="idk-action-label">القناة</span></a>
-      <a href="#store" class="btn-primary" aria-label="المتجر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg><span class="idk-action-label">المتجر</span></a>
-    </div>
-  </div>
-  <nav class="idk-mobile-nav idk-scroll" aria-label="أقسام الموقع على الجوال">
-    <a class="tab" href="#esign">ESign</a><a class="tab" href="#ksign">KSign</a><a class="tab" href="#sections">الأقسام</a><a class="tab" href="#signers">التوقيعات</a><a class="tab" href="#certs">الشهادات</a><a class="tab" href="#store">المتجر</a><a class="tab" href="#tools">التثبيت</a><a class="tab" href="#guides">الأدلة</a><a class="tab" href="#developer">المطوّر</a>
-  </nav>
-</header>
-<main>
-  <section class="idk-hero" id="top">
-    <div class="container-fluid idk-hero-inner">
-      <div class="idk-hero-row">
-        <div>
-          <div class="hero-label">YOUR IPHONE. MORE POSSIBILITIES.</div><h1 class="fs-hero">آيفونك.<br>بإمكانيات <span class="brand-text">أكثر.</span></h1>
-          <p>تطبيقاتك، أدوات التوقيع، وملف DNS. مكتبة فيها <strong id="hero-count" class="text-white">29,034</strong> تطبيق IPA مرتّبة على أقسام.</p>
-          <div class="idk-actions"><a href="#store" class="btn-primary">استعرض المتجر</a><a class="btn-ghost" href="#app-search">بحث سريع</a><a href="#esign" class="btn-ghost">ESign</a><a href="#ksign" class="btn-ghost">KSign</a><a href="#certs" class="btn-ghost">تحميل الشهادات</a><a href="https://t.me/x_arw" class="btn-ghost">شهادات مدفوعة</a></div>
-        </div>
-        <div class="art-board animated-apps" aria-label="مجموعة تطبيقات متحركة"><div class="app-flow"><div class="flow-column"><div class="flow-track"><div class="flow-group"><div class="flow-icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/cd/17/64cd17f1-38e2-34d0-4c84-2237462a742c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.jpg" alt="Spotify: Music and Podcasts" width="100" height="100" decoding="async"></div>
+<div class="art-board animated-apps" aria-hidden="true"><div class="app-flow"><div class="flow-column"><div class="flow-track"><div class="flow-group"><div class="flow-icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/cd/17/64cd17f1-38e2-34d0-4c84-2237462a742c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.jpg" alt="Spotify: Music and Podcasts" width="100" height="100" decoding="async"></div>
 <div class="flow-icon"><img src="./ksign-icon.webp" alt="KSign" width="100" height="100" decoding="async"></div>
 <div class="flow-icon"><img src="https://raw.githubusercontent.com/Neoncat-OG/TrollStore-IPAs/main/icons/com.toyopagroup.picaboo.png" alt="snapchat" width="100" height="100" decoding="async"></div>
 <div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.joytunes.asla.png" alt="SimplyPiano" width="100" height="100" decoding="async"></div>
@@ -172,7 +163,40 @@
 <div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/tech.miidii.MDClock.png" alt="" width="100" height="100" decoding="async"></div>
 <div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.readdle.Scanner.png" alt="" width="100" height="100" decoding="async"></div>
 <div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.bravolol.bravoLang.chineseDictionary.png" alt="" width="100" height="100" decoding="async"></div>
-<div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/ru.routes.peakvisor.png" alt="" width="100" height="100" decoding="async"></div></div></div></div></div><label class="motion-control"><input type="checkbox" aria-label="إيقاف حركة صور التطبيقات"><span>إيقاف الحركة</span></label><div class="flow-badge"><b>كل تطبيقاتك. بمكان واحد.</b><span>اكتشف مكتبة IDK Plus</span></div></div></div><div class="idk-stats"><a class="glass-card" href="#store"><strong class="brand-text" id="stat-count">29,034</strong><span>تطبيق IPA</span></a><a class="glass-card" href="./dns.html"><strong class="brand-text">DNS</strong><span>ملف الإعداد</span></a></div>
+<div class="flow-icon"><img src="https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/ru.routes.peakvisor.png" alt="" width="100" height="100" decoding="async"></div></div></div></div></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="icon-channel" viewBox="0 0 24 24"><path d="m21 3-5 18-6-6-7-3 18-9ZM10 15l5-6"/></symbol>
+  <symbol id="icon-store" viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h6v6"/></symbol>
+  <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h3"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+</svg>
+<header class="idk-header">
+  <div class="container-fluid idk-header-inner">
+    <a class="idk-brand" href="#top"><img src="./idk-brand.jpg" alt="" width="36" height="36"><span><span class="idk-wordmark">IDK Plus <b class="idk-plus">PLUS</b></span><span class="idk-tagline">توقيعات · شهادات · متجر تطبيقات</span></span></a>
+    <nav class="idk-desktop-nav" aria-label="أقسام الموقع">
+      <a href="#esign">ESign</a><a href="#ksign">KSign</a><a href="#sections">الأقسام</a><a href="#signers">التوقيعات</a><a href="#certs">الشهادات</a><a href="#store">المتجر</a><a href="#tools">التثبيت</a><a href="#guides">الأدلة</a><a href="#developer">المطوّر</a>
+    </nav>
+    <div class="idk-header-actions">
+      <a href="https://t.me/xar_ipa" class="btn-ghost" aria-label="قناة المطوّر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-channel"/></svg><span class="idk-action-label">القناة</span></a>
+      <a href="#store" class="btn-primary" aria-label="المتجر"><svg aria-hidden="true" class="idk-icon" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg><span class="idk-action-label">المتجر</span></a>
+    </div>
+  </div>
+  <nav class="idk-mobile-nav idk-scroll" aria-label="أقسام الموقع على الجوال">
+    <a class="tab" href="#esign">ESign</a><a class="tab" href="#ksign">KSign</a><a class="tab" href="#sections">الأقسام</a><a class="tab" href="#signers">التوقيعات</a><a class="tab" href="#certs">الشهادات</a><a class="tab" href="#store">المتجر</a><a class="tab" href="#tools">التثبيت</a><a class="tab" href="#guides">الأدلة</a><a class="tab" href="#developer">المطوّر</a>
+  </nav>
+</header>
+<main>
+  <section class="idk-hero" id="top">
+    <div class="container-fluid idk-hero-inner">
+      <div class="idk-hero-row">
+        <div>
+          <div class="hero-label">YOUR IPHONE. MORE POSSIBILITIES.</div><h1 class="fs-hero">آيفونك.<br>بإمكانيات <span class="brand-text">أكثر.</span></h1>
+          <p>تطبيقاتك، أدوات التوقيع، وملف DNS. مكتبة فيها <strong id="hero-count" class="text-white">29,034</strong> تطبيق IPA مرتّبة على أقسام.</p>
+          <div class="idk-actions"><a href="#store" class="btn-primary">استعرض المتجر</a><a class="btn-ghost" href="#app-search">بحث سريع</a><a href="#esign" class="btn-ghost">ESign</a><a href="#ksign" class="btn-ghost">KSign</a><a href="#certs" class="btn-ghost">تحميل الشهادات</a><a href="https://t.me/x_arw" class="btn-ghost">شهادات مدفوعة</a></div>
+        </div>
+        <label class="motion-control"><input type="checkbox" aria-label="إيقاف حركة صور التطبيقات"><span>إيقاف الحركة</span></label></div><div class="idk-stats"><a class="glass-card" href="#store"><strong class="brand-text" id="stat-count">29,034</strong><span>تطبيق IPA</span></a><a class="glass-card" href="./dns.html"><strong class="brand-text">DNS</strong><span>ملف الإعداد</span></a></div>
     </div>
   </section>
   <section class="section-wrap" id="sections"><div class="container-fluid">
