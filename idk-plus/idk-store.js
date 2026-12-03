@@ -197,7 +197,8 @@ async function loadPage(nextPage) {
     grid.append(...payload.apps.map(app => appCard(app)));
     resultCount.textContent = number.format(total) + ' تطبيق';
     resultCount.hidden = false;
-    showMessage(total ? '' : 'ما لقيت نتائج. جرّب تبحث بكلمة ثانية.');
+    showMessage(payload.refineSearch ? 'حتى تشوف نتائج أكثر، ابحث باسم التطبيق أو بمعرّفه.' :
+      total ? '' : 'ما لقيت نتائج. جرّب تبحث بكلمة ثانية.');
     page = nextPage;
     more.hidden = !payload.hasMore;
     more.textContent = 'عرض المزيد';
