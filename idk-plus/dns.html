@@ -7,6 +7,7 @@
 <meta name="description" content="IDK Plus DNS للآيفون والآيباد، تحميل ملف الإعداد وخطوات التثبيت.">
 <title>IDK Plus — DNS</title>
 <link rel="icon" href="./idk-brand.jpg">
+<script src="./color-mode.js"></script>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050b1f;color:#f4f7ff;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;line-height:1.7;background:radial-gradient(ellipse at 85% 8%,#15386665,transparent 45%),#050b1f}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #53d6ff;outline-offset:4px}
@@ -22,10 +23,14 @@ main{width:min(100% - 36px,900px);margin:auto;padding:34px 0 26px}.hero{text-ali
 footer{text-align:center;color:#7083a5;font-size:12px;padding:24px 10px calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.hero{padding:30px 10px}.panel{margin-bottom:0}}
 @media(max-width:560px){.accounts{grid-template-columns:1fr}.account{padding:11px 14px}.account span{display:flex;flex:1;justify-content:space-between;align-items:center;gap:8px}.panel{padding:20px}.brand{font-size:18px}.back{font-size:13px}.hero{padding-inline:0}.credits-title{margin-top:22px}}
+[data-mode-switch]{font:inherit;border-radius:10px;padding:6px 10px;background:#162640;color:white;border:1px solid #526580}
+[data-theme=light], [data-theme=light] body {color-scheme:light;background:#f4f8fd;color:#11233d}
+[data-theme=light] :is(header,.hero,.panel,.account,.chip,.back,[data-mode-switch]) {background:#fff;color:#182e4a;border-color:#d6dfed}
+[data-theme=light] :is(.intro,.steps p,.note,.sub,.credits-title,footer,.account bdi){color:#455e7e}
 </style>
 </head>
 <body>
-<header><div><a class="brand" href="./"><img src="./idk-brand.jpg" width="40" height="40" alt=""><b dir="ltr">IDK Plus</b><span class="plus">PLUS</span></a><a class="back" href="./#store">رجوع للمتجر</a></div></header>
+<header><div><a class="brand" href="./"><img src="./idk-brand.jpg" width="40" height="40" alt=""><b dir="ltr">IDK Plus</b><span class="plus">PLUS</span></a><button type="button" class="btn-ghost" data-mode-switch aria-label="تبديل المظهر">☾ داكن</button><a class="back" href="./#store">رجوع للمتجر</a></div></header>
 <main>
 <div class="content">
 <section class="hero" aria-labelledby="title">
