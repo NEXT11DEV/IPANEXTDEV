@@ -1,2 +1,8 @@
 [build]
   publish = "idk-plus"
+
+[[redirects]]
+  from = "/api/download/*"
+  to = "https://idk-plus-catalog.iziki-8029.chatgpt.site/api/download/:splat"
+  status = 200
+  force = true
