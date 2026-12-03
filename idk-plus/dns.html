@@ -1,98 +1,59 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#091422">
-  <meta name="description" content="ملف DNS مشفّر من تطوير IDK للآيفون والآيباد.">
-  <title>IDK Plus DNS</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #091422;
-      color: #f4f7ff;
-      --muted: #bac8de;
-      --line: #30445e;
-      --gold: #f6cd83;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      line-height: 1.7;
-      background: radial-gradient(ellipse at 84% 0, #25364f 0, #091422 54%);
-    }
-    a { color: inherit; }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
-    main { width: min(100% - 2rem, 48rem); margin-inline: auto; padding-block: 2rem 3rem; }
-    .back { color: var(--muted); text-underline-offset: .25em; }
-    .hero {
-      margin-block: 1.5rem 2rem;
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid var(--line);
-      border-radius: 1.4rem;
-      background: linear-gradient(145deg, #14243b, #0d1b2e 80%);
-    }
-    h1 { font-size: clamp(2.35rem, 8vw, 4rem); line-height: 1.1; margin: 0; }
-    h2 { font-size: 1.2rem; margin: 0 0 .65rem; }
-    p { margin: .8rem 0; }
-    .intro { max-width: 38ch; color: var(--muted); font-size: 1.05rem; }
-    .download {
-      display: inline-block;
-      margin-block: .65rem .5rem;
-      padding: .65rem 1.25rem;
-      border-radius: .7rem;
-      background: var(--gold);
-      color: #17110a;
-      font-weight: 750;
-      text-decoration: none;
-    }
-    .hint { color: var(--muted); font-size: .94rem; }
-    .accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
-    .account {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      padding: .75rem;
-      border: 1px solid var(--line);
-      border-radius: .9rem;
-      background: #111f32;
-      text-decoration: none;
-    }
-    .account:hover { border-color: var(--gold); }
-    .account img { width: 2.85rem; height: 2.85rem; border-radius: 50%; object-fit: cover; }
-    .account bdi { display: block; color: var(--gold); text-align: right; }
-    footer { margin-top: 1.5rem; color: var(--muted); font-size: .94rem; }
-    @media (max-width: 40rem) { .accounts { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1f">
+<meta name="description" content="IDK Plus DNS للآيفون والآيباد، تحميل ملف الإعداد وخطوات التثبيت.">
+<title>IDK Plus — DNS</title>
+<link rel="icon" href="./idk-brand.jpg">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050b1f;color:#f4f7ff;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;line-height:1.7;background:radial-gradient(ellipse at 85% 8%,#15386665,transparent 45%),#050b1f}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #53d6ff;outline-offset:4px}
+header{border-bottom:1px solid #ffffff10;background:#060c20e8}header>div{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}.brand img{width:40px;height:40px;border-radius:14px}.plus{font-size:10px;background:linear-gradient(120deg,#337aff,#42d4f7);color:#031129;padding:3px 6px;border-radius:5px}.back{padding:8px 14px;background:#ffffff06;border:1px solid #ffffff15;border-radius:25px;font-size:14px;color:#c7d4ed}
+main{width:min(100% - 36px,900px);margin:auto;padding:34px 0 26px}.hero{text-align:center;padding:12px 16px 30px}
+.emblem{margin:0 auto 18px;width:76px;height:76px;border:1px solid #46caff60;border-radius:25px;background:linear-gradient(140deg,#297aff30,#42d2ff0a);display:grid;place-items:center;box-shadow:0 8px 40px #2174ff20}.emblem svg{width:38px;height:38px;color:#55ceff}
+.eyebrow{color:#82aaf7;font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.2;margin:10px 0 14px;letter-spacing:-1px}.hero h1 span{color:#47caff}.intro{max-width:440px;margin:0 auto;color:#aebbd6;font-size:16px}.chips{display:flex;justify-content:center;gap:8px;margin:20px 0}.chip{padding:4px 12px;border:1px solid #789bdb25;border-radius:25px;font-size:12px;color:#b8cbea;background:#101c34}
+.download{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;max-width:360px;margin:22px auto 10px;padding:13px 22px;border-radius:17px;color:#031029;background:linear-gradient(110deg,#327dff,#40d0f4);font-size:17px;font-weight:850;box-shadow:0 8px 30px #267aff25}.download svg{width:22px;height:22px}.sub{font-size:13px;color:#8b9cba;margin:0}
+.panel{border:1px solid #8199d324;background:linear-gradient(140deg,#101b32aa,#0b1226);border-radius:23px;padding:24px;margin-bottom:18px}h2{font-size:19px;margin:0 0 18px}.steps{list-style:none;padding:0;margin:0;display:grid;gap:18px}.steps li{display:flex;gap:13px;align-items:flex-start}.num{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:#2f87ff18;color:#6dcfff;font-weight:800;font-size:14px}.steps strong{font-size:15px;display:block}.steps p{color:#97a9c7;font-size:14px;margin:2px 0 0}
+.note{padding:14px 16px;border-right:3px solid #339bff;background:#2a78dc0b;color:#a5b5d0;font-size:13px;border-radius:8px;margin:20px 0 0}
+.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.account{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #8199d324;border-radius:17px;background:#0d162b;transition:border-color .2s}.account:hover{border-color:#47caff}.account img{width:42px;height:42px;border-radius:13px;object-fit:cover}.account span{font-size:13px}.account bdi{display:block;color:#62c8ff;font-size:14px;font-weight:650}.credits-title{margin:26px 0 12px;font-size:16px;color:#becbe2}
+footer{text-align:center;color:#7083a5;font-size:12px;padding:24px 10px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.hero{padding:30px 10px}.panel{margin-bottom:0}}
+@media(max-width:560px){.accounts{grid-template-columns:1fr}.account{padding:11px 14px}.account span{display:flex;flex:1;justify-content:space-between;align-items:center;gap:8px}.panel{padding:20px}.brand{font-size:18px}.back{font-size:13px}.hero{padding-inline:0}.credits-title{margin-top:22px}}
+</style>
 </head>
 <body>
-  <main>
-    <a class="back" href="./idk-plus.html">الرجوع إلى مكتبة التطبيقات</a>
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title" dir="ltr">IDK Plus DNS</h1>
-      <p class="intro">ملف للآيفون والآيباد يشفّر طلبات DNS عبر HTTPS باستخدام Cloudflare. صلاحية شهادة التطبيق تعتمد على توقيعه.</p>
-      <a class="download" href="./idk-plus-dns.mobileconfig">تحميل ملف DNS</a>
-      <p class="hint">افتح الصفحة بـ Safari، وبعد التحميل افتح الإعدادات واضغط على «تم تنزيل ملف التعريف» حتى تثبّته.</p>
-    </section>
-    <section aria-labelledby="credits">
-      <h2 id="credits">المطوّر وروابطه</h2>
-      <div class="accounts">
-        <a class="account" href="https://t.me/x_arw">
-          <img src="./dev.jpg" alt="" width="46" height="46">
-          <span>تطوير IDK <bdi>@x_arw</bdi></span>
-        </a>
-        <a class="account" href="https://t.me/xar_ipa">
-          <img src="./channel.jpg" alt="" width="46" height="46">
-          <span>قناة المطوّر <bdi>@xar_ipa</bdi></span>
-        </a>
-        <a class="account" href="https://www.tiktok.com/@.7shx">
-          <img src="./tiktok.jpg" alt="" width="46" height="46">
-          <span>تيك توك المطوّر <bdi>@.7shx</bdi></span>
-        </a>
-      </div>
-    </section>
-    <footer>© تطوير IDK</footer>
-  </main>
+<header><div><a class="brand" href="./"><img src="./idk-brand.jpg" width="40" height="40" alt=""><b dir="ltr">IDK Plus</b><span class="plus">PLUS</span></a><a class="back" href="./#store">رجوع للمتجر</a></div></header>
+<main>
+<div class="content">
+<section class="hero" aria-labelledby="title">
+<div class="emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div>
+<div class="eyebrow">IDK PLUS</div>
+<h1 id="title">اتصالك، <span>بخصوصية أكثر.</span></h1>
+<p class="intro">ملف DNS للآيفون والآيباد.<br>إعداد بسيط، وطلبات DNS مشفّرة.</p>
+<div class="chips"><span class="chip">iPhone وiPad</span><span class="chip">DNS over HTTPS</span></div>
+<a class="download" href="./idk-plus-dns.mobileconfig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>تحميل ملف DNS</a>
+<p class="sub">افتح الصفحة في Safari لبدء التثبيت</p>
+</section>
+<section class="panel" aria-labelledby="steps-title">
+<h2 id="steps-title">جاهز بثلاث خطوات</h2>
+<ol class="steps">
+<li><span class="num">1</span><div><strong>نزّل ملف الإعداد</strong><p>اضغط تحميل ملف DNS، ثم اسمح بتنزيل ملف التعريف.</p></div></li>
+<li><span class="num">2</span><div><strong>افتح إعدادات جهازك</strong><p>اختار «تم تنزيل ملف التعريف».</p></div></li>
+<li><span class="num">3</span><div><strong>كمّل التثبيت</strong><p>اضغط «تثبيت» واتبع التعليمات الظاهرة على الجهاز.</p></div></li>
+</ol>
+<p class="note">يستخدم Cloudflare لتشفير طلبات DNS. ما يمدّد صلاحية شهادات التطبيقات ولا يمنع إلغاءها.</p>
+</section>
+</div>
+<h2 class="credits-title">تطوير IDK · روابطنا الرسمية</h2>
+<div class="accounts">
+<a class="account" href="https://t.me/x_arw"><img src="./dev.jpg" alt="" width="42" height="42" loading="lazy"><span>المطوّر<bdi>@x_arw</bdi></span></a>
+<a class="account" href="https://t.me/xar_ipa"><img src="./channel.jpg" alt="" width="42" height="42" loading="lazy"><span>قناة المطوّر<bdi>@xar_ipa</bdi></span></a>
+<a class="account" href="https://www.tiktok.com/@.7shx"><img src="./tiktok.jpg" alt="" width="42" height="42" loading="lazy"><span>تيك توك<bdi>@.7shx</bdi></span></a>
+</div>
+<footer>© IDK Plus · تطوير IDK</footer>
+</main>
 </body>
 </html>
