@@ -75,7 +75,8 @@ function appIcon(app) {
 function attachDownload(link, app) {
   const url = new URL(app.u);
   if (url.origin !== catalogOrigin || !url.pathname.startsWith('/api/download/')) return;
-  link.href = url.href;
+  link.href = url.pathname + url.search;
+  if (app.direct) link.setAttribute('download', '');
   link.rel = 'noopener noreferrer';
   if (!app.direct) link.target = '_blank';
 }
