@@ -1,6 +1,7 @@
 [build]
   publish = "idk-plus"
 
+# Keep IPA download requests on the storefront origin.
 [[redirects]]
   from = "/api/download/*"
   to = "https://idk-plus-catalog.iziki-8029.chatgpt.site/api/download/:splat"
